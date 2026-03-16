@@ -1,0 +1,56 @@
+PS C:\Users\------> mkdir -p hello_docker/app
+
+
+    Directory: C:\Users\------\hello_docker
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         3/15/2026   9:21 PM                app
+
+
+PS C:\Users\------> cd hello_docker
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/----------------------------------
+PS C:\Users\------\hello_docker> docker build -t hello-docker .
+[+] Building 6.2s (8/8) FINISHED                       docker:desktop-linux
+ => [internal] load build definition from Dockerfile                   0.0s
+ => => transferring dockerfile: 291B                                   0.0s
+ => [internal] load metadata for docker.io/library/nginx:alpine        1.7s
+ => [auth] library/nginx:pull token for registry-1.docker.io           0.0s
+ => [internal] load .dockerignore                                      0.1s
+ => => transferring context: 2B                                        0.0s
+ => [internal] load build context                                      0.1s
+ => => transferring context: 25B                                       0.0s
+ => [1/2] FROM docker.io/library/nginx:alpine@sha256:f46cb72c7df02710  3.9s
+ => => resolve docker.io/library/nginx:alpine@sha256:f46cb72c7df02710  0.0s
+ => => sha256:c24026275c332ec39b54c7094c7ce6d97b0dd 20.25MB / 20.25MB  1.5s
+ => => sha256:c32126d2b96c212b17a4fa8384c2aaf3e3418d4 1.40kB / 1.40kB  0.3s
+ => => sha256:1f25242adbdb4bf04c16ac9fbe5385a46cf0f1f 1.21kB / 1.21kB  0.4s
+ => => sha256:1549d7aec9620db68aa7a5ea05aa08590d8f46598bb 403B / 403B  0.4s
+ => => sha256:e19aff8f2cce9241a3cbb1f501d16d9d76b7f22e7b5 952B / 952B  0.2s
+ => => sha256:593488f95c358628770935110ccf26bd7b3aba382b1 626B / 626B  0.2s
+ => => sha256:d2a46166eee6d30856269bbf4ad826481d04dd4 1.87MB / 1.87MB  0.9s
+ => => sha256:589002ba0eaed121a1dbf42f6648f29e5be55d5 3.86MB / 3.86MB  2.2s
+ => => extracting sha256:589002ba0eaed121a1dbf42f6648f29e5be55d5c8a6e  0.1s
+ => => extracting sha256:d2a46166eee6d30856269bbf4ad826481d04dd4108ac  0.1s
+ => => extracting sha256:593488f95c358628770935110ccf26bd7b3aba382b10  0.0s
+ => => extracting sha256:e19aff8f2cce9241a3cbb1f501d16d9d76b7f22e7b54  0.0s
+ => => extracting sha256:1549d7aec9620db68aa7a5ea05aa08590d8f46598bb4  0.0s
+ => => extracting sha256:1f25242adbdb4bf04c16ac9fbe5385a46cf0f1fbee7d  0.0s
+ => => extracting sha256:c32126d2b96c212b17a4fa8384c2aaf3e3418d4b2988  0.0s
+ => => extracting sha256:c24026275c332ec39b54c7094c7ce6d97b0dde17bb91  0.5s
+ => [2/2] COPY app/ /usr/share/nginx/html/                             0.1s
+ => exporting to image                                                 0.3s
+ => => exporting layers                                                0.1s
+ => => exporting manifest sha256:eed7d14905e001664c79062705b865cb90c5  0.0s
+ => => exporting config sha256:0246f375520ed91e44c3bac4e94e1def1226ee  0.0s
+ => => exporting attestation manifest sha256:22e1aea698cfd5ef385bc83e  0.0s
+ => => exporting manifest list sha256:235a2f4a7befad76ddb89e9d324874d  0.0s
+ => => naming to docker.io/library/hello-docker:latest                 0.0s
+ => => unpacking to docker.io/library/hello-docker:latest              0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/19j1bucl0sy9mvmxu5kx2eoep
+PS C:\Users\------\hello_docker> docker run -d -p 80:80 --name my-hello-docker hello-docker
+94a450231ea3886aba9064638778c850439c80bc614ee227b7ae92e962e3f438
+PS C:\Users\------\hello_docker>
